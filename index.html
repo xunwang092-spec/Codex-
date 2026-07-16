@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>团队图纸管理系统</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">🏗️ 团队协同图纸库</p>
+          <h1>集中管理、共享和追踪每个成员负责的图纸</h1>
+          <p class="hero-copy">为项目团队提供统一入口，按项目、专业、负责人、版本和状态快速查看图纸，减少反复传文件和版本混乱。</p>
+          <div class="hero-actions">
+            <a href="#upload" class="primary-action">☁️ 上传图纸</a>
+            <a href="#library" class="secondary-action">📁 查看图纸库</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <span class="hero-icon">🛡️</span>
+          <strong>权限清晰</strong>
+          <span>支持全团队、项目组或专业组共享范围，便于安全协作。</span>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="图纸统计">
+        <article class="metric-card"><span>📤</span><small>图纸总数</small><strong id="metric-total">0</strong></article>
+        <article class="metric-card"><span>🔗</span><small>全团队共享</small><strong id="metric-shared">0</strong></article>
+        <article class="metric-card"><span>👁️</span><small>已发布</small><strong id="metric-published">0</strong></article>
+        <article class="metric-card"><span>👥</span><small>待审核</small><strong id="metric-reviewing">0</strong></article>
+      </section>
+
+      <section class="content-grid">
+        <form class="panel upload-panel" id="upload">
+          <div class="panel-heading"><div><p class="eyebrow">☁️ 新增共享图纸</p><h2>上传图纸信息</h2></div></div>
+          <label>图纸名称<input id="name" required placeholder="例如：C区二层照明平面图" /></label>
+          <label>所属项目<input id="project" required placeholder="输入项目名称" /></label>
+          <div class="form-row">
+            <label>专业<select id="discipline"><option>建筑</option><option>结构</option><option>给排水</option><option>机电</option><option>电气</option></select></label>
+            <label>版本<input id="version" value="V1.0" /></label>
+          </div>
+          <div class="form-row">
+            <label>负责人<input id="owner" required placeholder="姓名/小组" /></label>
+            <label>共享范围<select id="visibility"><option>全团队可见</option><option>项目组可见</option><option>专业组可见</option></select></label>
+          </div>
+          <label>说明<textarea id="description" placeholder="说明本次上传或修订内容"></textarea></label>
+          <button type="submit" class="primary-action full-width">📤 保存到图纸库</button>
+        </form>
+
+        <section class="panel library-panel" id="library">
+          <div class="panel-heading"><div><p class="eyebrow">🔎 图纸检索</p><h2>团队图纸库</h2></div></div>
+          <div class="toolbar">
+            <label class="search-box"><span>🔍</span><input id="query" placeholder="搜索名称、项目、负责人或编号" /></label>
+            <select id="status-filter"><option>全部状态</option><option>修订中</option><option>待审核</option><option>已发布</option></select>
+            <select id="discipline-filter"><option>全部专业</option><option>建筑</option><option>结构</option><option>给排水</option><option>机电</option><option>电气</option></select>
+          </div>
+          <div class="drawing-list" id="drawing-list"></div>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
