@@ -1,0 +1,39 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "sqlite" url = env("DATABASE_URL") }
+
+enum Role { ADMIN MEMBER }
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  role      Role     @default(MEMBER)
+  drawings  Drawing[]
+  createdAt DateTime @default(now())
+}
+
+model Project {
+  id        Int       @id @default(autoincrement())
+  name      String
+  owner     String?
+  note      String?
+  drawings  Drawing[]
+  createdAt DateTime  @default(now())
+}
+
+model Drawing {
+  id          Int      @id @default(autoincrement())
+  number      String
+  name        String
+  version     String
+  note        String?
+  fileName    String
+  filePath    String
+  mimeType    String?
+  uploaderId  Int
+  projectId   Int?
+  uploader    User     @relation(fields: [uploaderId], references: [id])
+  project     Project? @relation(fields: [projectId], references: [id])
+  uploadedAt  DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
